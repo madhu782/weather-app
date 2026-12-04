@@ -1,30 +1,38 @@
-package com.surya.weatherapp
+package com.surya.weatherapp.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.EditText
-import android.widget.Toast
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
-import com.google.android.material.textfield.TextInputLayout
+import com.surya.weatherapp.R
 import com.surya.weatherapp.databinding.ActivityRegistrationBinding
+import com.surya.weatherapp.utils.UserSessionManager
 
 
 class RegistrationActivity : AppCompatActivity() {
 
     lateinit var binding: ActivityRegistrationBinding
 
+    val sessionManager by lazy { UserSessionManager(this) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        binding = DataBindingUtil.setContentView(this,R.layout.activity_registration)
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_registration)
+
+        binding.ivBack.setOnClickListener {
+            finish()
+        }
+        binding.TvLogin.setOnClickListener {
+            val intent= Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+        }
 
         binding.etText.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
@@ -94,35 +102,35 @@ class RegistrationActivity : AppCompatActivity() {
          binding.btnSubmit.setOnClickListener {
              if (binding.etText.text.toString().isNullOrEmpty()) {
                  binding.lyName.error = "Name should not be empty"
-                 binding.etText.requestFocus()}
-             else if (binding.etTA.text.toString().isNullOrEmpty()) {
+                 binding.etTA.requestFocus()
+             } else if (binding.etTA.text.toString().isNullOrEmpty()) {
                  binding.lyName.error = "Age should not be empty"
-                 binding.etTA.requestFocus()}
-             else if (binding.etTA.text.toString().isNullOrEmpty()){
+                 binding.etTA.requestFocus()
+             } else if (binding.edtEmail.text.toString().isNullOrEmpty()) {
                  binding.lyMail.error = "Mail should not be empty"
-                 binding.lyMail.requestFocus() }
-             else if (binding.etTA.text.toString().isNullOrEmpty()){
+                 binding.lyMail.requestFocus()
+             } else if (binding.etNp.text.toString().isNullOrEmpty()) {
                  binding.lyPass.error = "password should not be empty"
-                 binding.lyPass.requestFocus() }
-             else if (binding.etTA.text.toString().isNullOrEmpty()){
+                 binding.lyPass.requestFocus()
+             } else if (binding.etCF.text.toString().isNullOrEmpty()) {
                  binding.lyConfirmpassword.error = "password should not be empty"
-                 binding.lyConfirmpassword.requestFocus() }
-             else if (binding.etTA.text.toString().isNullOrEmpty()){
-                 binding.lyConfirmpassword.error = "password should not be empty"
-                 binding.lyConfirmpassword.requestFocus() }
+                 binding.lyConfirmpassword.requestFocus()
 
+             } else {
+                 Log.d("RegistrationActivity", "Saved Data ${binding.etText.text.toString()} ${binding.etTA.text.toString()} ${binding.edtEmail.text.toString()}")
 
+                 sessionManager.saveDate(name = binding.etText.text.toString(),
+                     age = binding.etTA.text.toString().toInt(), email = binding.edtEmail.text.toString())
 
+                 val intent = Intent(this, LoginActivity::class.java)
+                 startActivity(intent)
+                 finish()
 
-
+             }
 
          }
 
 
-
-
-            }
-
-
     }
+
 }

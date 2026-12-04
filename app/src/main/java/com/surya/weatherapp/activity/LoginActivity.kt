@@ -1,18 +1,15 @@
-package com.surya.weatherapp
+package com.surya.weatherapp.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
+import com.surya.weatherapp.R
 import com.surya.weatherapp.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {
@@ -39,6 +36,15 @@ class LoginActivity : AppCompatActivity() {
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_login)
 
+        binding.tvSignup.setOnClickListener {
+            val intent=Intent(this, RegistrationActivity::class.java)
+            startActivity(intent)
+        }
+        val forgotpassword = findViewById<TextView>(R.id.tv_forgot)
+        forgotpassword.setOnClickListener {
+            val intent= Intent(this, ResetActivity::class.java)
+            startActivity(intent)
+        }
 
      /*   ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -90,8 +96,9 @@ class LoginActivity : AppCompatActivity() {
             }else if(binding.etPassword.text.toString().isNullOrEmpty()){
                 Toast.makeText(this, "Password Should not be empty", Toast.LENGTH_SHORT).show()
             }else{
-
-
+                val intent = Intent(this, MainActivity::class.java)
+                startActivity(intent)
+                finish()
 
             }
 

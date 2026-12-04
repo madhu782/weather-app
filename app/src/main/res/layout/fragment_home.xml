@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools">
+<androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="8dp"
-    tools:context=".HomeActivity">
+    tools:context=".fragment.HomeFragment">
+
     <ImageView
         android:id="@+id/iv_location"
         android:layout_width="40dp"
@@ -16,6 +18,7 @@
         android:contentDescription="Location"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/tv_current_location"
@@ -39,6 +42,19 @@
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="@id/tv_current_location"
         app:layout_constraintTop_toBottomOf="@id/tv_current_location" />
+    <Button
+        android:id="@+id/TvLogout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Logout"
+        android:textColor="@color/pink"
+        android:textStyle="italic"
+        android:textSize="22sp"
+        android:backgroundTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
 
     <TextView
         android:id="@+id/txtDate"
@@ -402,3 +418,4 @@
     </HorizontalScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
