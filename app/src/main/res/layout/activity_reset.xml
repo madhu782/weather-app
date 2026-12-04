@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.ResetActivity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change Your Password"
+        android:textSize="27sp"
+        android:textColor="@color/pink"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="52dp"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center"
+        android:text="Enter a new password below to change your password."
+        android:textStyle="italic"
+        android:textColor="@color/black"
+        android:textSize="20dp" />
+    <EditText
+        android:id="@+id/ETnewpass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="New Password*"
+        android:textSize="20dp"
+        android:textColor="@color/pink"
+        android:layout_marginTop="32dp"/>
+    <EditText
+        android:id="@+id/ETRepass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Re-enter new password*"
+        android:textColor="@color/pink"
+        android:layout_marginTop="22dp"/>
+    <Button
+        android:id="@+id/btnrepass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Reset password"
+
+        android:layout_marginTop="22dp"
+        android:backgroundTint="@color/pink"/>
+
+
+</LinearLayout>
